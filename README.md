@@ -1,9 +1,45 @@
-# 黑夜君临 · 渡夜者工具
+# 黑夜君临遗物工作台（Windows 桌面版）
 
-[前往 Releases 下载 Windows 桌面版](https://github.com/chrislincp/nightreign-relic-planner-releases/releases)
+面向 PC Steam《艾尔登法环：黑夜君临》的本地离线遗物查看、筛选、智能配装、Lv.1 / Lv.15 属性对比与资料图鉴工具。
 
-打开最新的 `desktop-v…` 版本，展开 **Assets**，下载文件名以 `windows-x64-setup.exe` 结尾的安装包，双击安装。`desktop-beta` 用于客户端自动检查更新。
+- **纯本地离线运行**：存档只在你的电脑本地读取与计算，无需登录、不上传存档、无后台追踪。
+- **核心功能**：遗物仓库多维检索与冗余清理、手动配装与 Lv.1 / Lv.15 属性对比、智能求解配装（支持全局负面过滤与历史查询复用）、原生/本地预设管理、夜晚 Boss 推理与资料图鉴。
 
-桌面版支持离线配装。启动时会查找当前 Windows 用户的 Steam 存档，也可手动选择 `.sl2`。导出时可以另存为新文件，或在退出游戏并等待 Steam 同步完成后覆盖原存档。覆盖前会生成备份。
+---
 
-使用已配置更新通道的桌面版，可在应用内点击「检查更新」。
+## 下载与安装
+
+1. 前往本仓库右侧的 **[Releases](https://github.com/chrislincp/nightreign-relic-planner-releases/releases)** 页面，下载最新版本的 Windows 安装包（`*-windows-x64-setup.exe`）。
+2. 双击安装包按提示完成安装（需要 Windows 10 / 11 64 位，系统通常已自带 WebView2 运行时）。
+
+### 安装时弹出「Windows 已保护你的电脑」怎么办？
+
+本项目为个人免费同人工具，未购买商业 Windows 代码签名证书，因此首次运行安装包时，Windows Defender SmartScreen 会提示「未知发布者」，属于正常现象：
+
+1. 在弹窗中点击 **「更多信息」**；
+2. 点击下方的 **「仍要运行」** 即可正常安装。
+
+### 如何核对安装包完整性（推荐）
+
+每个版本均附带 `SHA256SUMS` 校验文件。安装前可在安装包所在目录打开 PowerShell，运行以下命令核对文件指纹：
+
+```powershell
+Get-FileHash .\nightreign-relic-planner-*-windows-x64-setup.exe -Algorithm SHA256
+```
+
+将输出的 `Hash` 值（不区分大小写）与 Release 页面中 `SHA256SUMS` 里的对应哈希比对，完全一致即可确认安装包未被篡改或损坏。
+
+---
+
+## 存档使用与安全提醒
+
+1. **操作前请先完整退出游戏**，并将 Steam 存档 `NR0000.sl2` 复制到独立备份目录后再导入。
+2. 如需导出修改后的存档副本，请务必保留原始备份文件，先在离线副本上确认无误后再替换。
+3. 本工具仅针对 PC Steam `App 1.03.3 / Regulation 1.03.5` 格式实测，如游戏后续大版本更新导致格式变动，工具会自动以只读模式保护，不会强行写入未知格式。
+
+---
+
+## 声明与致谢
+
+- 本工具为非官方免费玩家同人工具，与 FromSoftware、Bandai Namco 无关；游戏内词条文本、角色/Boss 名称与数值版权归原版权方所有。
+- 本软件打包包含的第三方开源组件许可声明已随安装包一并附带。
